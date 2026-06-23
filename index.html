@@ -1,919 +1,154 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>蛋糕達人 | 職人級烘焙課程</title>
+
+    <title>蛋糕達人｜手工客製化蛋糕專家</title>
+
+    <!-- SEO -->
+    <meta name="description" content="從一個熱愛甜點的夢想開始，蛋糕達人專注於手工蛋糕、生日蛋糕、婚禮蛋糕及客製化甜點製作，以新鮮食材與精湛烘焙技藝，為每個重要時刻創造甜蜜幸福回憶。">
+
+    <meta name="keywords" content="蛋糕達人,生日蛋糕,客製化蛋糕,婚禮蛋糕,甜點,手工蛋糕,蛋糕店,烘焙坊,慶生蛋糕,節慶蛋糕">
+
+    <meta name="author" content="蛋糕達人">
+
+    <meta name="robots" content="index,follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="蛋糕達人｜手工客製化蛋糕專家">
+    <meta property="og:description" content="蛋糕不只是甜點，更是傳遞祝福與感動的重要媒介。提供生日蛋糕、婚禮蛋糕、客製化蛋糕與各式精緻甜點服務。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/cake-cover.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico">
+
     <style>
-        /* CSS:GLOBAL-START */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
         }
 
-        body {
-            font-family: 'Yu Gothic', '游ゴシック', 'Noto Sans CJK JP', sans-serif;
-            line-height: 1.6;
-            color: #3d3d3d;
-            background-color: #faf8f5;
+        body{
+            font-family:"Microsoft JhengHei",sans-serif;
+            line-height:1.8;
+            background:#fffaf5;
+            color:#333;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+        header{
+            background:linear-gradient(135deg,#ffb6c1,#ffd700);
+            color:white;
+            text-align:center;
+            padding:80px 20px;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
+        header h1{
+            font-size:3rem;
+            margin-bottom:15px;
         }
 
-        button {
-            border: none;
-            cursor: pointer;
-            font-family: inherit;
+        header p{
+            font-size:1.2rem;
         }
 
-        input, textarea, select {
-            font-family: inherit;
-            border: 1px solid #d4c5b9;
-            border-radius: 4px;
-            padding: 10px;
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:auto;
+            padding:60px 20px;
         }
-        /* CSS:GLOBAL-END */
 
-        /* CSS:NAVIGATION-START */
-        .navbar {
-            background-color: rgba(250, 248, 245, 0.95);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+        .about{
+            text-align:center;
         }
 
-        .navbar-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
+        .about h2{
+            color:#d2691e;
+            margin-bottom:20px;
         }
 
-        .navbar-logo {
-            font-size: 24px;
-            font-weight: 700;
-            color: #b8886b;
+        .about p{
+            max-width:800px;
+            margin:auto;
+            font-size:1.1rem;
         }
 
-        .navbar-menu {
-            display: flex;
-            gap: 30px;
-            list-style: none;
+        .services{
+            margin-top:60px;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
         }
 
-        .navbar-menu-item {
-            color: #3d3d3d;
-            transition: color 0.3s ease;
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,.1);
+            text-align:center;
         }
 
-        .navbar-menu-item:hover {
-            color: #b8886b;
+        .card h3{
+            color:#ff7f50;
+            margin-bottom:15px;
         }
 
-        .navbar-toggle {
-            display: none;
-            background: none;
-            font-size: 24px;
-            color: #b8886b;
+        footer{
+            background:#333;
+            color:white;
+            text-align:center;
+            padding:20px;
         }
-
-        @media (max-width: 768px) {
-            .navbar-menu {
-                display: none;
-                position: absolute;
-                top: 60px;
-                left: 0;
-                right: 0;
-                flex-direction: column;
-                gap: 0;
-                background-color: #faf8f5;
-                border-top: 1px solid #e8dfd6;
-            }
-
-            .navbar-menu.active {
-                display: flex;
-            }
-
-            .navbar-menu-item {
-                padding: 15px 20px;
-                border-bottom: 1px solid #e8dfd6;
-            }
-
-            .navbar-toggle {
-                display: block;
-            }
-        }
-        /* CSS:NAVIGATION-END */
-
-        /* CSS:HERO-START */
-        .hero {
-            background: linear-gradient(135deg, #f5e6d3 0%, #f0dfd1 100%);
-            padding: 120px 20px;
-            text-align: center;
-            min-height: 600px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-title {
-            font-size: 48px;
-            font-weight: 700;
-            color: #3d3d3d;
-            margin-bottom: 20px;
-            line-height: 1.3;
-        }
-
-        .hero-subtitle {
-            font-size: 18px;
-            color: #6b5b54;
-            margin-bottom: 40px;
-            max-width: 700px;
-            line-height: 1.8;
-        }
-
-        .hero-button-group {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .button-primary {
-            background-color: #b8886b;
-            color: white;
-            padding: 14px 40px;
-            font-size: 16px;
-            border-radius: 6px;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-        }
-
-        .button-primary:hover {
-            background-color: #9d7456;
-            transform: translateY(-2px);
-        }
-
-        .button-secondary {
-            background-color: transparent;
-            color: #b8886b;
-            border: 2px solid #b8886b;
-            padding: 12px 38px;
-            font-size: 16px;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-        }
-
-        .button-secondary:hover {
-            background-color: #b8886b;
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 80px 20px;
-                min-height: 500px;
-            }
-
-            .hero-title {
-                font-size: 32px;
-            }
-
-            .hero-subtitle {
-                font-size: 16px;
-            }
-        }
-        /* CSS:HERO-END */
-
-        /* CSS:ABOUT-START */
-        .about {
-            padding: 80px 20px;
-            background-color: white;
-        }
-
-        .section-title {
-            font-size: 36px;
-            font-weight: 700;
-            color: #3d3d3d;
-            text-align: center;
-            margin-bottom: 60px;
-            position: relative;
-            padding-bottom: 20px;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background-color: #d4a574;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .about-text {
-            font-size: 16px;
-            color: #6b5b54;
-            line-height: 1.9;
-        }
-
-        .about-text h3 {
-            font-size: 20px;
-            color: #b8886b;
-            margin-bottom: 15px;
-            margin-top: 20px;
-        }
-
-        .about-text p {
-            margin-bottom: 15px;
-        }
-
-        .about-image {
-            background: linear-gradient(135deg, #e8d5c4 0%, #f0dfd1 100%);
-            height: 400px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #9d7456;
-            font-size: 14px;
-        }
-
-        @media (max-width: 768px) {
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .about-image {
-                height: 300px;
-            }
-
-            .section-title {
-                font-size: 28px;
-            }
-        }
-        /* CSS:ABOUT-END */
-
-        /* CSS:SKILLS-START */
-        .skills {
-            padding: 80px 20px;
-            background-color: #faf8f5;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .skill-card {
-            background-color: white;
-            padding: 30px;
-            border-radius: 8px;
-            border-left: 4px solid #d4a574;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
-
-        .skill-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-        }
-
-        .skill-icon {
-            font-size: 40px;
-            margin-bottom: 15px;
-        }
-
-        .skill-name {
-            font-size: 20px;
-            font-weight: 700;
-            color: #b8886b;
-            margin-bottom: 10px;
-        }
-
-        .skill-description {
-            font-size: 14px;
-            color: #6b5b54;
-            line-height: 1.7;
-        }
-
-        @media (max-width: 768px) {
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        /* CSS:SKILLS-END */
-
-        /* CSS:PROJECTS-START */
-        .projects {
-            padding: 80px 20px;
-            background-color: white;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-
-        .project-card {
-            background-color: #faf8f5;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
-            cursor: pointer;
-        }
-
-        .project-card:hover {
-            transform: scale(1.02);
-        }
-
-        .project-image {
-            background: linear-gradient(135deg, #e8d5c4 0%, #f0dfd1 100%);
-            height: 250px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #9d7456;
-            font-size: 60px;
-        }
-
-        .project-content {
-            padding: 25px;
-        }
-
-        .project-title {
-            font-size: 20px;
-            font-weight: 700;
-            color: #b8886b;
-            margin-bottom: 10px;
-        }
-
-        .project-description {
-            font-size: 14px;
-            color: #6b5b54;
-            line-height: 1.7;
-            display: none;
-        }
-
-        .project-description.expanded {
-            display: block;
-        }
-
-        .project-toggle {
-            background: none;
-            color: #b8886b;
-            font-weight: 600;
-            margin-top: 12px;
-            padding: 0;
-            font-size: 14px;
-            cursor: pointer;
-        }
-
-        @media (max-width: 768px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        /* CSS:PROJECTS-END */
-
-        /* CSS:CONTACT-START */
-        .contact {
-            padding: 80px 20px;
-            background: linear-gradient(135deg, #f5e6d3 0%, #f0dfd1 100%);
-        }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-        }
-
-        .contact-form {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .form-group label {
-            font-size: 14px;
-            font-weight: 600;
-            color: #3d3d3d;
-            margin-bottom: 8px;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            background-color: rgba(255, 255, 255, 0.7);
-            border: 1px solid #d4c5b9;
-            border-radius: 4px;
-            padding: 12px;
-            font-size: 14px;
-            color: #3d3d3d;
-            transition: border-color 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #b8886b;
-            background-color: white;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        .form-error {
-            color: #c74c4c;
-            font-size: 12px;
-            margin-top: 4px;
-            display: none;
-        }
-
-        .form-error.show {
-            display: block;
-        }
-
-        .submit-button {
-            background-color: #b8886b;
-            color: white;
-            padding: 14px 40px;
-            font-size: 16px;
-            font-weight: 600;
-            border-radius: 6px;
-            transition: background-color 0.3s ease;
-            margin-top: 10px;
-        }
-
-        .submit-button:hover {
-            background-color: #9d7456;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
-        }
-
-        .contact-info-block h3 {
-            font-size: 18px;
-            font-weight: 700;
-            color: #b8886b;
-            margin-bottom: 12px;
-        }
-
-        .contact-info-block p {
-            font-size: 14px;
-            color: #6b5b54;
-            line-height: 1.7;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 20px;
-            margin-top: 12px;
-        }
-
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(184, 136, 107, 0.2);
-            color: #b8886b;
-            border-radius: 50%;
-            transition: background-color 0.3s ease;
-            font-size: 18px;
-        }
-
-        .social-link:hover {
-            background-color: #b8886b;
-            color: white;
-        }
-
-        @media (max-width: 768px) {
-            .contact-content {
-                grid-template-columns: 1fr;
-            }
-        }
-        /* CSS:CONTACT-END */
-
-        /* CSS:SCROLL-TOP-START */
-        .scroll-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background-color: #b8886b;
-            color: white;
-            border-radius: 50%;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 20px;
-            transition: all 0.3s ease;
-            z-index: 99;
-        }
-
-        .scroll-to-top.show {
-            display: flex;
-        }
-
-        .scroll-to-top:hover {
-            background-color: #9d7456;
-            transform: translateY(-5px);
-        }
-
-        @media (max-width: 768px) {
-            .scroll-to-top {
-                width: 45px;
-                height: 45px;
-                bottom: 20px;
-                right: 20px;
-            }
-        }
-        /* CSS:SCROLL-TOP-END */
-
-        /* CSS:FOOTER-START */
-        .footer {
-            background-color: #e8dfd6;
-            padding: 30px 20px;
-            text-align: center;
-            color: #6b5b54;
-            font-size: 14px;
-        }
-        /* CSS:FOOTER-END */
     </style>
 </head>
+
 <body>
-    <!-- SECTION:NAVIGATION-START -->
-    <nav class="navbar">
-        <div class="navbar-container">
-            <div class="navbar-logo">🎂 蛋糕達人</div>
-            <button class="navbar-toggle" aria-label="toggle menu">☰</button>
-            <ul class="navbar-menu">
-                <li class="navbar-menu-item" data-link="hero">首頁</li>
-                <li class="navbar-menu-item" data-link="about">關於我</li>
-                <li class="navbar-menu-item" data-link="skills">課程技能</li>
-                <li class="navbar-menu-item" data-link="projects">代表作品</li>
-                <li class="navbar-menu-item" data-link="contact">報名課程</li>
-            </ul>
+
+<header>
+    <h1>🎂 蛋糕達人</h1>
+    <p>用心烘焙每一份幸福，打造每一次感動</p>
+</header>
+
+<section class="container about">
+    <h2>品牌故事</h2>
+
+    <p>
+        從一個熱愛甜點的夢想開始，蛋糕達人一路鑽研烘焙技藝，
+        將每一次攪拌、烘烤與裝飾視為創作藝術品的過程。
+        我們相信，蛋糕不只是甜點，更是傳遞祝福與感動的重要媒介。
+        無論是生日、婚禮、慶典或日常聚會，
+        都希望透過精心製作的蛋糕，
+        為每個重要時刻增添最甜蜜的回憶。
+    </p>
+</section>
+
+<section class="container">
+    <div class="services">
+
+        <div class="card">
+            <h3>🎉 生日蛋糕</h3>
+            <p>客製化設計，打造專屬慶生回憶。</p>
         </div>
-    </nav>
-    <!-- SECTION:NAVIGATION-END -->
 
-    <!-- SECTION:HERO-START -->
-    <section class="hero" id="hero">
-        <h1 class="hero-title">掌握和菓子的靈魂，從零到大師</h1>
-        <p class="hero-subtitle">職人級教學×在地食材×小班制互動，一起烤出屬於你的蛋糕故事</p>
-        <div class="hero-button-group">
-            <button class="button-primary" data-action="scroll-to-contact">立即報名課程</button>
-            <button class="button-secondary" data-action="scroll-to-skills">開始學習</button>
+        <div class="card">
+            <h3>💍 婚禮蛋糕</h3>
+            <p>精緻典雅設計，見證人生幸福時刻。</p>
         </div>
-    </section>
-    <!-- SECTION:HERO-END -->
 
-    <!-- SECTION:ABOUT-START -->
-    <section class="about" id="about">
-        <div class="container">
-            <h2 class="section-title">關於我</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>講師背景</h3>
-                    <p>10年前，我在京都一家町家喫茶開啟烘焙之旅。從失敗的乳酪蛋糕開始，逐漸掌握日式和菓子的精髓。如今，我希望將這份熱情與你分享。</p>
-                    
-                    <h3>教學理念</h3>
-                    <p>我的教學哲學很簡單：不只教配方，更要教你『為什麼』。理解食材特性、溫度控制、時間節奏，你才能創造屬於自己的蛋糕。</p>
-                </div>
-                <div class="about-image">
-                    📸 講師形象圖片區域
-                </div>
-            </div>
+        <div class="card">
+            <h3>🍰 客製甜點</h3>
+            <p>依照需求打造獨一無二甜蜜作品。</p>
         </div>
-    </section>
-    <!-- SECTION:ABOUT-END -->
 
-    <!-- SECTION:SKILLS-START -->
-    <section class="skills" id="skills">
-        <div class="container">
-            <h2 class="section-title">課程技能</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">🥯</div>
-                    <div class="skill-name">和菓子基礎</div>
-                    <p class="skill-description">掌握紅豆、抹茶、白玉等日式素材的特性，學會傳統工法的現代詮釋</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🎨</div>
-                    <div class="skill-name">蛋糕裝飾藝術</div>
-                    <p class="skill-description">從擠花、淋面到金箔點綴，每個細節都是品味的展現</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🔬</div>
-                    <div class="skill-name">烘焙科學</div>
-                    <p class="skill-description">理解溫度、濕度、發酵時間對風味的影響，烤出完美口感</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🌸</div>
-                    <div class="skill-name">季節食材應用</div>
-                    <p class="skill-description">春櫻、夏冰、秋栗、冬巧克力——跟著季節創意無限</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- SECTION:SKILLS-END -->
+    </div>
+</section>
 
-    <!-- SECTION:PROJECTS-START -->
-    <section class="projects" id="projects">
-        <div class="container">
-            <h2 class="section-title">代表作品</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">🍰</div>
-                    <div class="project-content">
-                        <h3 class="project-title">京都抹茶乳酪蛋糕</h3>
-                        <button class="project-toggle">查看詳情 ▼</button>
-                        <p class="project-description">融合京都抹茶的苦韻與乳酪的濃郁，層次分明的口感，是職人級的經典之作</p>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">🌸</div>
-                    <div class="project-content">
-                        <h3 class="project-title">櫻花季限定戚風</h3>
-                        <button class="project-toggle">查看詳情 ▼</button>
-                        <p class="project-description">以新鮮櫻花為靈感，粉嫩色澤搭配淡雅香氣，入口即化的輕盈口感</p>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">🖤</div>
-                    <div class="project-content">
-                        <h3 class="project-title">黑芝麻巧克力塔</h3>
-                        <button class="project-toggle">查看詳情 ▼</button>
-                        <p class="project-description">東方黑芝麻與西方巧克力的完美對話，香氣層次豐富，視覺設計優雅</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- SECTION:PROJECTS-END -->
+<footer>
+    <p>© 2026 蛋糕達人 Cake Master｜用甜點傳遞幸福</p>
+</footer>
 
-    <!-- SECTION:CONTACT-START -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2 class="section-title">報名課程</h2>
-            <div class="contact-content">
-                <form class="contact-form" id="signupForm">
-                    <div class="form-group">
-                        <label for="name">姓名 *</label>
-                        <input type="text" id="name" name="name" required>
-                        <span class="form-error">請輸入姓名</span>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">電子郵件 *</label>
-                        <input type="email" id="email" name="email" required>
-                        <span class="form-error">請輸入有效的電子郵件</span>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">電話號碼 *</label>
-                        <input type="tel" id="phone" name="phone" required>
-                        <span class="form-error">請輸入電話號碼</span>
-                    </div>
-                    <div class="form-group">
-                        <label for="experience">經驗程度 *</label>
-                        <select id="experience" name="experience" required>
-                            <option value="">請選擇</option>
-                            <option value="beginner">初學者</option>
-                            <option value="intermediate">有基礎經驗</option>
-                            <option value="advanced">已有經驗</option>
-                        </select>
-                        <span class="form-error">請選擇經驗程度</span>
-                    </div>
-                    <div class="form-group">
-                        <label for="reason">報名理由與備註</label>
-                        <textarea id="reason" name="reason" placeholder="告訴我你為什麼想參加這堂課..."></textarea>
-                    </div>
-                    <button type="submit" class="submit-button">提交報名</button>
-                </form>
-
-                <div class="contact-info">
-                    <div class="contact-info-block">
-                        <h3>📧 電子郵件</h3>
-                        <p>hello@cakemaster.com</p>
-                    </div>
-                    <div class="contact-info-block">
-                        <h3>📱 電話號碼</h3>
-                        <p>0912-345-678</p>
-                    </div>
-                    <div class="contact-info-block">
-                        <h3>📍 上課地點</h3>
-                        <p>台北市大安區和菓子烘焙工作室<br>（小班制，每班最多8人）</p>
-                    </div>
-                    <div class="contact-info-block">
-                        <h3>🌐 社群媒體</h3>
-                        <div class="social-links">
-                            <a href="#" class="social-link" title="Instagram">📷</a>
-                            <a href="#" class="social-link" title="Line">💬</a>
-                            <a href="#" class="social-link" title="Facebook">👍</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- SECTION:CONTACT-END -->
-
-    <!-- SECTION:SCROLL-TOP-START -->
-    <button class="scroll-to-top" aria-label="scroll to top">↑</button>
-    <!-- SECTION:SCROLL-TOP-END -->
-
-    <!-- SECTION:FOOTER-START -->
-    <footer class="footer">
-        <p>&copy; 2024 蛋糕達人課程。版權所有。</p>
-    </footer>
-    <!-- SECTION:FOOTER-END -->
-
-    <script>
-        /* JS:INITIALIZATION-START */
-        const navbarToggle = document.querySelector('.navbar-toggle');
-        const navbarMenu = document.querySelector('.navbar-menu');
-        const scrollToTopBtn = document.querySelector('.scroll-to-top');
-        const navbarMenuItems = document.querySelectorAll('.navbar-menu-item');
-        const projectCards = document.querySelectorAll('.project-card');
-        const signupForm = document.getElementById('signupForm');
-        const contactSection = document.getElementById('contact');
-        const skillsSection = document.getElementById('skills');
-        /* JS:INITIALIZATION-END */
-
-        /* JS:MOBILE-MENU-START */
-        function toggleMobileMenu() {
-            navbarMenu.classList.toggle('active');
-        }
-
-        navbarToggle.addEventListener('click', toggleMobileMenu);
-
-        navbarMenuItems.forEach(item => {
-            item.addEventListener('click', function() {
-                navbarMenu.classList.remove('active');
-            });
-        });
-        /* JS:MOBILE-MENU-END */
-
-        /* JS:SMOOTH-SCROLL-START */
-        function smoothScroll(targetElement) {
-            const targetPosition = targetElement.offsetTop - 70;
-            window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-            });
-        }
-
-        navbarMenuItems.forEach(item => {
-            item.addEventListener('click', function() {
-                const linkTarget = this.getAttribute('data-link');
-                const targetSection = document.getElementById(linkTarget);
-                if (targetSection) {
-                    smoothScroll(targetSection);
-                }
-            });
-        });
-
-        const scrollToContactBtn = document.querySelector('[data-action="scroll-to-contact"]');
-        const scrollToSkillsBtn = document.querySelector('[data-action="scroll-to-skills"]');
-
-        if (scrollToContactBtn) {
-            scrollToContactBtn.addEventListener('click', function() {
-                smoothScroll(contactSection);
-            });
-        }
-
-        if (scrollToSkillsBtn) {
-            scrollToSkillsBtn.addEventListener('click', function() {
-                smoothScroll(skillsSection);
-            });
-        }
-        /* JS:SMOOTH-SCROLL-END */
-
-        /* JS:PROJECT-EXPAND-START */
-        projectCards.forEach(card => {
-            const toggleBtn = card.querySelector('.project-toggle');
-            const description = card.querySelector('.project-description');
-
-            toggleBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                description.classList.toggle('expanded');
-                
-                if (description.classList.contains('expanded')) {
-                    toggleBtn.textContent = '收起詳情 ▲';
-                } else {
-                    toggleBtn.textContent = '查看詳情 ▼';
-                }
-            });
-        });
-        /* JS:PROJECT-EXPAND-END */
-
-        /* JS:FORM-VALIDATION-START */
-        function validateEmail(email) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return emailRegex.test(email);
-        }
-
-        function validatePhone(phone) {
-            const phoneRegex = /^[\d\-\s+()]{9,}$/;
-            return phoneRegex.test(phone);
-        }
-
-        function validateForm() {
-            let isValid = true;
-            const fields = [
-                { id: 'name', validator: (val) => val.trim() !== '', errorMsg: '請輸入姓名' },
-                { id: 'email', validator: validateEmail, errorMsg: '請輸入有效的電子郵件' },
-                { id: 'phone', validator: validatePhone, errorMsg: '請輸入有效的電話號碼' },
-                { id: 'experience', validator: (val) => val !== '', errorMsg: '請選擇經驗程度' }
-            ];
-
-            fields.forEach(field => {
-                const input = document.getElementById(field.id);
-                const errorSpan = input.nextElementSibling;
-                
-                if (!field.validator(input.value)) {
-                    errorSpan.classList.add('show');
-                    isValid = false;
-                } else {
-                    errorSpan.classList.remove('show');
-                }
-            });
-
-            return isValid;
-        }
-
-        signupForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            if (validateForm()) {
-                alert('感謝報名！我們將盡快與你聯絡。');
-                signupForm.reset();
-            }
-        });
-
-        const formInputs = signupForm.querySelectorAll('input, select, textarea');
-        formInputs.forEach(input => {
-            input.addEventListener('blur', function() {
-                validateForm();
-            });
-        });
-        /* JS:FORM-VALIDATION-END */
-
-        /* JS:SCROLL-TOP-START */
-        window.addEventListener('scroll', function() {
-            if (window.scrollY > 300) {
-                scrollToTopBtn.classList.add('show');
-            } else {
-                scrollToTopBtn.classList.remove('show');
-            }
-        });
-
-        scrollToTopBtn.addEventListener('click', function() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-        /* JS:SCROLL-TOP-END */
-    </script>
 </body>
 </html>
